@@ -11,7 +11,7 @@ function Contacto() {
     Swal.fire({
       icon: 'success',
       title: '¡Mensaje enviado!',
-      text: 'Gracias por sumarte a EcoNet.',
+      text: 'Tu opinion nos ayuda a mejorar.',
       confirmButtonColor: '#198754',
     });
   };

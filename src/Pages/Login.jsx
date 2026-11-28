@@ -1,25 +1,30 @@
 import { useState } from 'react'
 import { Alert, Button, Card, Col, Container, Form, Row } from 'react-bootstrap'
+import Swal from 'sweetalert2'
 
 const Login = () => {
-  const [isRegistering, setIsRegistering] = useState(false)
+  
   const [password, setPassword] = useState('')
   const [passwordConfirmation, setPasswordConfirmation] = useState('')
-  const [message, setMessage] = useState('')
+  
 
   const handleSubmit = (event) => {
     event.preventDefault()
 
-    if (!isRegistering) {
-      return
-    }
+    
+    
 
     if (password !== passwordConfirmation) {
       setMessage('Las contraseñas no coinciden.')
+      Swal.fire({
+        icon: 'error',
+        title: 'Las contraseñas no coinciden',
+        text: 'Verificá ambos campos antes de crear la cuenta.',
+        confirmButtonColor: '#198754',
+      })
       return
     }
 
-    setMessage('El registro todavía no está conectado a un servicio de autenticación.')
   }
 
   const toggleMode = () => {
