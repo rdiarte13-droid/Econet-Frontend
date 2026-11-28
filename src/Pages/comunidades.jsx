@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Alert, Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
+import Swal from 'sweetalert2';
 
 const initialCommunities = [
   { id: 1, name: 'Barrio Verde', activity: 'Huertos urbanos', description: '', contact: '' },
@@ -43,20 +44,51 @@ function ComunidadesPage() {
     };
 
     if (!community.name || !community.activity || !community.contact) {
-      setFeedback({
-        variant: 'danger',
+      Swal.fire({
+        icon: 'error',
+        title: 'Datos incompletos',
         text: 'Completá nombre, actividad y contacto para agregar la comunidad.',
+        confirmButtonColor: '#198754',
       });
       return;
     }
 
     setCommunities((previous) => [...previous, community]);
     setFormData(emptyForm);
-    setFeedback({ variant: 'success', text: '¡Comunidad agregada correctamente!' });
+    setFeedback(null);
+    Swal.fire({
+      icon: 'success',
+      title: '¡Comunidad agregada!',
+      text: 'La comunidad ya forma parte de EcoNet.',
+      confirmButtonColor: '#198754',
+    });
   };
 
-  const handleRemoveCommunity = (id) => {
-    setCommunities((previous) => previous.filter((community) => community.id !== id));
+  const handleRemoveCommunity = async (community) => {
+    const result = await Swal.fire({
+      title: `¿Eliminar a ${community.name}?`,
+      text: 'La comunidad se eliminará de la lista.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#dc3545',
+      cancelButtonColor: '#6c757d',
+    });
+
+    if (!result.isConfirmed) {
+      return;
+    }
+
+    setCommunities((previous) =>
+      previous.filter((item) => item.id !== community.id),
+    );
+
+    await Swal.fire({
+      icon: 'success',
+      title: 'Comunidad eliminada',
+      confirmButtonColor: '#198754',
+    });
   };
 
   return (
@@ -185,7 +217,7 @@ function ComunidadesPage() {
                         variant="outline-danger"
                         size="sm"
                         aria-label={`Eliminar comunidad ${community.name}`}
-                        onClick={() => handleRemoveCommunity(community.id)}
+                        onClick={() => handleRemoveCommunity(community)}
                       >
                         Eliminar
                       </Button>
