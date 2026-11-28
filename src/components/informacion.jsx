@@ -1,17 +1,21 @@
 import { Card, Col, Container, Row } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 
 const features = [
   {
     title: 'Educación ambiental',
     text: 'Capacitamos comunidades y escuelas con talleres prácticos para construir hábitos sostenibles.',
+    to: '/informacion1',
   },
   {
     title: 'Reciclaje y reutilización',
-    text: 'Creamos circuitos locales para reduce residuos, reutilizar recursos y cerrar ciclos de consumo.',
+    text: 'Creamos circuitos locales para reducir residuos, reutilizar recursos y cerrar ciclos de consumo.',
+    to: '/informacion2',
   },
   {
     title: 'Impacto colectivo',
     text: 'Conectamos proyectos vecinales para multiplicar acciones y hacer visible la transformación.',
+    to: '/informacion3',
   },
 ];
 

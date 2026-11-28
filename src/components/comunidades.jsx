@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Alert, Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
 
@@ -59,7 +60,9 @@ function Comunidades({
   };
 
   const handleRemoveCommunity = (id) => {
-    setCommunities((prev) => prev.filter((community) => community.id !== id));
+    setCommunities((prev) =>
+      prev.filter((community) => community.id !== id)
+    );
   };
 
   return (
@@ -72,7 +75,9 @@ function Comunidades({
 
         <Form onSubmit={handleAddCommunity} className="bg-body-tertiary border rounded-4 p-4 mb-5">
           <h3 className="h4 fw-bold mb-4">Sumá una comunidad</h3>
+
           {formError && <Alert variant="danger">{formError}</Alert>}
+
           <Row className="g-3">
             <Col md={6}>
               <Form.Group>
@@ -130,6 +135,7 @@ function Comunidades({
               </Form.Group>
             </Col>
           </Row>
+
           <div className="d-flex justify-content-end mt-4">
             <Button type="submit" variant="success" className="px-4">
               Agregar comunidad
@@ -152,17 +158,21 @@ function Comunidades({
                     Eliminar
                   </Button>
                 </Card.Header>
+
                 <Card.Body className="d-flex flex-column p-4">
                   <Card.Title as="h3" className="h4 fw-bold mb-3">
                     {community.name}
                   </Card.Title>
+
                   <p className="small text-uppercase text-secondary fw-semibold mb-1">Actividad</p>
                   <p className="text-success fw-semibold mb-3">{community.activity}</p>
+
                   {community.description && (
                     <Card.Text className="text-body-secondary">
                       {community.description}
                     </Card.Text>
                   )}
+
                   <div className="mt-auto border-top pt-3">
                     <p className="small text-uppercase text-secondary fw-semibold mb-1">Contacto</p>
                     <p className="mb-0 text-break">{community.contact || 'No informado'}</p>
