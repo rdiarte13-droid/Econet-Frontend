@@ -1,51 +1,62 @@
 import { useState } from 'react';
-import { Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
+import { Alert, Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
 
 const initialCommunities = [
-  { id: 1, name: 'Barrio Verde', members: '1.200 vecinos', focus: 'Huertos urbanos' },
-  { id: 2, name: 'EcoEscuelas', members: '440 estudiantes', focus: 'Educación ambiental' },
-  { id: 3, name: 'Recicla Juntos', members: '860 activistas', focus: 'Recolección y reutilización' },
+  { id: 1, name: 'Barrio Verde', activity: 'Huertos urbanos', description: '', contact: '' },
+  { id: 2, name: 'EcoEscuelas', activity: 'Educación ambiental', description: '', contact: '' },
+  {
+    id: 3,
+    name: 'Recicla Juntos',
+    activity: 'Recolección y reutilización',
+    description: '',
+    contact: '',
+  },
 ];
+
+const emptyForm = {
+  name: '',
+  activity: '',
+  description: '',
+  contact: '',
+};
 
 function ComunidadesPage() {
   const [communities, setCommunities] = useState(initialCommunities);
-  const [formData, setFormData] = useState({
-    name: '',
-    members: '',
-    focus: '',
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  const [feedback, setFeedback] = useState(null);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((previous) => ({ ...previous, [name]: value }));
+    setFeedback(null);
   };
 
   const handleAddCommunity = (event) => {
     event.preventDefault();
 
-    const name = formData.name.trim();
-    const focus = formData.focus.trim();
-    const members = formData.members.trim() || 'Nueva comunidad';
+    const community = {
+      id: Date.now(),
+      name: formData.name.trim(),
+      activity: formData.activity.trim(),
+      description: formData.description.trim(),
+      contact: formData.contact.trim(),
+    };
 
-    if (!name || !focus) {
+    if (!community.name || !community.activity || !community.contact) {
+      setFeedback({
+        variant: 'danger',
+        text: 'Completá nombre, actividad y contacto para agregar la comunidad.',
+      });
       return;
     }
 
-    setCommunities((prev) => [
-      ...prev,
-      {
-        id: Date.now(),
-        name,
-        members,
-        focus,
-      },
-    ]);
-
-    setFormData({ name: '', members: '', focus: '' });
+    setCommunities((previous) => [...previous, community]);
+    setFormData(emptyForm);
+    setFeedback({ variant: 'success', text: '¡Comunidad agregada correctamente!' });
   };
 
   const handleRemoveCommunity = (id) => {
-    setCommunities((prev) => prev.filter((community) => community.id !== id));
+    setCommunities((previous) => previous.filter((community) => community.id !== id));
   };
 
   return (
@@ -55,87 +66,152 @@ function ComunidadesPage() {
         name="description"
         content="Descubrí comunidades ambientales, conocé sus objetivos y sumate a iniciativas locales."
       />
-      <section id="comunidades" className="communities-section py-5">
+      <main className="communities-section bg-body-tertiary py-5">
         <Container>
-          <div className="section-heading text-center mb-5">
-            <p className="eyebrow">Red EcoNet</p>
-            <h1>Comunidades que transforman su entorno</h1>
+          <header className="text-center mb-5">
+            <span className="badge rounded-pill bg-success-subtle text-success px-3 py-2 mb-3">
+              RED ECONET
+            </span>
+            <h1 className="display-5 fw-bold mb-3">Comunidades que transforman su entorno</h1>
+            <p className="lead text-secondary mb-0">
+              Compartí tu iniciativa y conectá con personas que trabajan por un futuro más sostenible.
+            </p>
+          </header>
+
+          <Card className="border-0 rounded-4 shadow-sm mb-5">
+            <Card.Body className="p-4 p-md-5">
+              <div className="mb-4">
+                <h2 className="h3 fw-bold mb-2">Sumá tu comunidad</h2>
+                <p className="text-secondary mb-0">
+                  Completá los datos para que otras personas puedan conocerla.
+                </p>
+              </div>
+
+              {feedback && (
+                <Alert variant={feedback.variant} role="status">
+                  {feedback.text}
+                </Alert>
+              )}
+
+              <Form onSubmit={handleAddCommunity}>
+                <Row className="g-4">
+                  <Col md={6}>
+                    <Form.Group controlId="communityName">
+                      <Form.Label className="fw-semibold">Nombre *</Form.Label>
+                      <Form.Control
+                        className="py-2"
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Ej.: Huertos del Sur"
+                        required
+                      />
+                    </Form.Group>
+                  </Col>
+
+                  <Col md={6}>
+                    <Form.Group controlId="communityActivity">
+                      <Form.Label className="fw-semibold">Actividad *</Form.Label>
+                      <Form.Control
+                        className="py-2"
+                        type="text"
+                        name="activity"
+                        value={formData.activity}
+                        onChange={handleChange}
+                        placeholder="Ej.: Huerta comunitaria"
+                        required
+                      />
+                    </Form.Group>
+                  </Col>
+
+                  <Col md={6}>
+                    <Form.Group controlId="communityDescription">
+                      <Form.Label className="fw-semibold">Descripción</Form.Label>
+                      <Form.Control
+                        as="textarea"
+                        rows={4}
+                        name="description"
+                        value={formData.description}
+                        onChange={handleChange}
+                        placeholder="Contá un poco más sobre la comunidad (opcional)"
+                      />
+                    </Form.Group>
+                  </Col>
+
+                  <Col md={6}>
+                    <Form.Group controlId="communityContact">
+                      <Form.Label className="fw-semibold">Contacto *</Form.Label>
+                      <Form.Control
+                        className="py-2"
+                        type="text"
+                        name="contact"
+                        value={formData.contact}
+                        onChange={handleChange}
+                        placeholder="Email o teléfono"
+                        required
+                      />
+                      <Form.Text className="text-secondary">
+                        Indicá cómo pueden comunicarse con la comunidad.
+                      </Form.Text>
+                    </Form.Group>
+                  </Col>
+                </Row>
+
+                <div className="d-flex justify-content-end mt-4">
+                  <Button type="submit" variant="success" size="lg" className="px-4">
+                    Agregar comunidad
+                  </Button>
+                </div>
+              </Form>
+            </Card.Body>
+          </Card>
+
+          <div className="mb-4">
+            <h2 className="h3 fw-bold mb-1">Comunidades de la red</h2>
+            <p className="text-secondary mb-0">Conocé algunas iniciativas que ya forman parte de EcoNet.</p>
           </div>
-
-          <Form onSubmit={handleAddCommunity} className="community-form mb-5">
-            <Row className="g-3 align-items-end">
-              <Col md={4}>
-                <Form.Group>
-                  <Form.Label>Nombre</Form.Label>
-                  <Form.Control
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Ej: Huertos del Sur"
-                  />
-                </Form.Group>
-              </Col>
-
-              <Col md={3}>
-                <Form.Group>
-                  <Form.Label>Integrantes</Form.Label>
-                  <Form.Control
-                    type="text"
-                    name="members"
-                    value={formData.members}
-                    onChange={handleChange}
-                    placeholder="Ej: 350 vecinos"
-                  />
-                </Form.Group>
-              </Col>
-
-              <Col md={3}>
-                <Form.Group>
-                  <Form.Label>Focus</Form.Label>
-                  <Form.Control
-                    type="text"
-                    name="focus"
-                    value={formData.focus}
-                    onChange={handleChange}
-                    placeholder="Ej: Huertos urbanos"
-                  />
-                </Form.Group>
-              </Col>
-
-              <Col md={2}>
-                <Button type="submit" variant="success" className="w-100">
-                  Agregar
-                </Button>
-              </Col>
-            </Row>
-          </Form>
 
           <Row className="g-4">
             {communities.map((community) => (
-              <Col md={4} key={community.id}>
-                <Card className="community-card h-100 border-0 shadow-sm">
-                  <Card.Body className="p-4">
-                    <div className="d-flex align-items-center justify-content-between gap-3 mb-3">
-                      <div className="community-badge d-inline-block">EcoNet</div>
+              <Col md={6} lg={4} key={community.id}>
+                <Card className="h-100 border-0 rounded-4 shadow-sm">
+                  <Card.Body className="d-flex flex-column p-4">
+                    <div className="d-flex align-items-start justify-content-between gap-3 mb-3">
+                      <span className="badge rounded-pill bg-success-subtle text-success px-3 py-2">
+                        Comunidad EcoNet
+                      </span>
                       <Button
-                        variant="link"
-                        className="community-delete"
+                        variant="outline-danger"
+                        size="sm"
+                        aria-label={`Eliminar comunidad ${community.name}`}
                         onClick={() => handleRemoveCommunity(community.id)}
                       >
                         Eliminar
                       </Button>
                     </div>
-                    <Card.Title as="h2">{community.name}</Card.Title>
-                    <Card.Text className="text-muted">{community.members}</Card.Text>
-                    <span className="community-focus d-inline-block mt-3">{community.focus}</span>
+
+                    <Card.Title as="h3" className="h4 fw-bold">
+                      {community.name}
+                    </Card.Title>
+                    <p className="small text-uppercase text-secondary fw-semibold mb-1">Actividad</p>
+                    <p className="text-success fw-semibold">{community.activity}</p>
+
+                    {community.description && (
+                      <Card.Text className="text-secondary">{community.description}</Card.Text>
+                    )}
+
+                    <div className="mt-auto border-top pt-3">
+                      <p className="small text-uppercase text-secondary fw-semibold mb-1">Contacto</p>
+                      <p className="mb-0 text-break">{community.contact || 'No informado'}</p>
+                    </div>
                   </Card.Body>
                 </Card>
               </Col>
             ))}
           </Row>
         </Container>
-      </section>
+      </main>
     </>
   );
 }
