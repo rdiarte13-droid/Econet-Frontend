@@ -1,6 +1,21 @@
 import { Button, Col, Container, Form, Row } from 'react-bootstrap';
+import Swal from 'sweetalert2';
 
 function Contacto() {
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    form.reset();
+
+    Swal.fire({
+      icon: 'success',
+      title: '¡Mensaje enviado!',
+      text: 'Gracias por sumarte a EcoNet.',
+      confirmButtonColor: '#198754',
+    });
+  };
+
   return (
     <section id="contacto" className="py-5">
       <Container>
@@ -17,20 +32,28 @@ function Contacto() {
           </Col>
 
           <Col lg={6}>
-            <Form className="bg-body-tertiary border rounded-4 p-4 shadow-sm">
-              <Form.Group className="mb-3">
+            <Form
+              className="bg-body-tertiary border rounded-4 p-4 shadow-sm"
+              onSubmit={handleSubmit}
+            >
+              <Form.Group className="mb-3" controlId="contactName">
                 <Form.Label>Nombre</Form.Label>
-                <Form.Control type="text" placeholder="Tu nombre" />
+                <Form.Control type="text" placeholder="Tu nombre" required />
               </Form.Group>
 
-              <Form.Group className="mb-3">
+              <Form.Group className="mb-3" controlId="contactEmail">
                 <Form.Label>Email</Form.Label>
-                <Form.Control type="email" placeholder="tu@email.com" />
+                <Form.Control type="email" placeholder="tu@email.com" required />
               </Form.Group>
 
-              <Form.Group className="mb-3">
+              <Form.Group className="mb-3" controlId="contactMessage">
                 <Form.Label>Mensaje</Form.Label>
-                <Form.Control as="textarea" rows={4} placeholder="Contanos qué quisieras hacer..." />
+                <Form.Control
+                  as="textarea"
+                  rows={4}
+                  placeholder="Contanos qué quisieras hacer..."
+                  required
+                />
               </Form.Group>
 
               <Button variant="success" type="submit" className="w-100">
