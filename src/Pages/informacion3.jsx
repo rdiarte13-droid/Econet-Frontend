@@ -29,9 +29,9 @@ function Informacion3() {
                 <span className="badge rounded-pill bg-success-subtle text-success align-self-start px-3 py-2 mb-3">
                   Historias de la comunidad
                 </span>
-                <h2 className="display-6 fw-bold mb-3">Ella es Matina</h2>
+                <h2 className="display-6 fw-bold mb-3">Ella es Martina</h2>
                 <p className="text-secondary lh-lg mb-0">
-                  Matina es una emprendedora que utiliza EcoNet para compartir su iniciativa
+                  Martina es una emprendedora que utiliza EcoNet para compartir su iniciativa
                   de reutilización de frascos. En su emprendimiento, les da una nueva vida
                   y los convierte en parte de sus productos.
                 </p>
@@ -57,7 +57,7 @@ function Informacion3() {
                 </p>
                 <h2 className="h3 fw-bold mb-3">Frascos con una nueva oportunidad</h2>
                 <p className="text-secondary lh-lg mb-0">
-                  Al reutilizar frascos, Matina incorpora prácticas más sostenibles a su
+                  Al reutilizar frascos, Martina incorpora prácticas más sostenibles a su
                   trabajo y muestra cómo una acción cotidiana puede generar un impacto
                   positivo en la comunidad.
                 </p>
